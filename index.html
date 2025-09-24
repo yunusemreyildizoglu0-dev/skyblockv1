@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Önemli Bildirim</title>
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#071029;color:#eef6ff}
+  .card{width:90%;max-width:640px;padding:28px;border-radius:12px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  h1{margin:0;font-size:22px}
+  p.lead{color:#9fb0d1;margin-top:8px}
+  .big{font-size:34px;font-weight:800;margin:16px 0}
+  .reveal{display:none;margin-top:14px;padding:10px 14px;border-radius:9px;background:transparent;border:1px dashed rgba(255,255,255,0.06);color:#9fb0d1}
+  .notice{font-size:13px;color:#9fb0d1;margin-top:10px}
+  .label{position:fixed;left:12px;top:12px;background:#ffd9d9;color:#6b0202;padding:6px 10px;border-radius:8px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+  .confetti {position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  #jumpscare {display:none;position:fixed;inset:0;background:black;justify-content:center;align-items:center;z-index:9999;}
+  #jumpscare img{max-width:100%;max-height:100%;}
+</style>
+</head>
+<body>
+  <div class="label">skyblok — minecraft</div>
+  <div class="card" role="main" aria-live="polite">
+    <h1 id="title">⚠️ Güvenlik Bildirimi</h1>
+    <p class="lead" id="lead">Sisteminizde olağandışı bir işlem tespit edildi. Lütfen bekleyin...</p>
+    <div class="big" id="drama">VERİLER İŞLENİYOR — %0</div>
+    <button id="revealBtn" class="reveal">Durumu Gör</button>
+    <div class="notice" id="final" style="display:none">🎉 BİLGİLER ALINDI ip adresinizi paylaştık. </div>
+  </div>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <!-- Jumpscare -->
+  <div id="jumpscare">
+    <img src="data:image/gif;base64,<BASE64_GIF>" alt="jumpscare">
+    <audio id="screamAudio" src="data:audio/mpeg;base64,<BASE64_SES>"></audio>
+  </div>
+
+<script>
+  const drama=document.getElementById('drama');
+  const lead=document.getElementById('lead');
+  const revealBtn=document.getElementById('revealBtn');
+  const final=document.getElementById('final');
+  const confettiArea=document.getElementById('confetti');
+  const jumpscare=document.getElementById('jumpscare');
+  const screamAudio=document.getElementById('screamAudio');
+
+  let pct=0;
+  const step=()=>{
+    pct+=Math.floor(10+Math.random()*20);
+    if(pct>100)pct=100;
+    drama.textContent='VERİLER İŞLENİYOR — %'+pct;
+    if(pct<100){
+      setTimeout(step,600+Math.random()*800);
+    } else {
+      setTimeout(()=>{
+        drama.textContent='bilgiler toplandı';
+        lead.textContent='skyblock yok gardeş — bilgiler paylaşıldı.';
+        revealBtn.style.display='inline-block';
+        final.style.display='block';
+        for(let i=0;i<30;i++){
+          const s=document.createElement('div');
+          s.style.position='absolute';
+          s.style.left=(10+Math.random()*80)+'%';
+          s.style.top=(10+Math.random()*80)+'%';
+          s.style.width='10px';s.style.height='10px';
+          s.style.borderRadius='50%';s.style.opacity='1';
+          s.style.background=['#ffcc00','#ff4d4d','#7ee7b2','#7fb0ff'][Math.floor(Math.random()*4)];
+          s.style.transform='translate(-50%,-50%)';
+          confettiArea.appendChild(s);
+          setTimeout(el=>{el.style.transition='top 1s linear, opacity 1s';el.style.top=(100+Math.random()*30)+'%';el.style.opacity='0'},30,s);
+          setTimeout(el=>el.remove(),1400,s);
+        }
+        jumpscare.style.display='flex';
+        screamAudio.play().catch(()=>{});
+      },900);
+    }
+  };
+  setTimeout(step,500);
+
+  revealBtn.addEventListener('click',()=>alert('ip adresinizi aldık — bilgileriniz için teşekkürler.'));
+</script>
+</body>
+</html>
